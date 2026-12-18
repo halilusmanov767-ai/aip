@@ -6,12 +6,12 @@
 
 Репозиторий: https://github.com/halilusmanov767-ai/aip.git
 
-Коммит с кодом: https://github.com/WwShaDoWwW/aip/commit/4a0f0cf
+Коммит с кодом: https://github.com/halilusmanov767-ai/aip/commit/779713c8afa9b9dc23ea376255533b64036a6401
 
 ## Компьютер
 
 |Что|Значение|
-|:---|:---|
+|-|-|
 |Процессор|Intel Core 5 210H|
 |Память|16 ГБ (доступно 15.6)|
 |ОС|Windows 11 Pro|
@@ -21,7 +21,7 @@
 
 ## Общая часть
 
-### 1. Исходный проект в Debug и Release
+### 1\. Исходный проект в Debug и Release
 
 ```
 cmake -S . -B build
@@ -38,19 +38,19 @@ Test Test1 (size: 1000, minVal: 0, maxVal: 1000)
 --------------------------------
 Duration: 7311 microseconds
 Duration: 139 microseconds
-[PASS] Test Test1 (size: 1000, minVal: 0, maxVal: 1000)
+\[PASS] Test Test1 (size: 1000, minVal: 0, maxVal: 1000)
 --------------------------------
 Test Test2 (size: 5000, minVal: 0, maxVal: 1000)
 --------------------------------
 Duration: 190025 microseconds
 Duration: 770 microseconds
-[PASS] Test Test2 (size: 5000, minVal: 0, maxVal: 1000)
+\[PASS] Test Test2 (size: 5000, minVal: 0, maxVal: 1000)
 --------------------------------
 Test Test3 (size: 100, minVal: 10'000'000, maxVal: 100'000'000)
 --------------------------------
 Duration: 79 microseconds
 Duration: 9 microseconds
-[PASS] Test Test3 (size: 100, minVal: 10'000'000, maxVal: 100'000'000)
+\[PASS] Test Test3 (size: 100, minVal: 10'000'000, maxVal: 100'000'000)
 Results: 3 passed, 0 failed
 ```
 
@@ -63,19 +63,19 @@ Test Test1 (size: 1000, minVal: 0, maxVal: 1000)
 --------------------------------
 Duration: 555 microseconds
 Duration: 32 microseconds
-[PASS] Test Test1 (size: 1000, minVal: 0, maxVal: 1000)
+\[PASS] Test Test1 (size: 1000, minVal: 0, maxVal: 1000)
 --------------------------------
 Test Test2 (size: 5000, minVal: 0, maxVal: 1000)
 --------------------------------
 Duration: 15819 microseconds
 Duration: 183 microseconds
-[PASS] Test Test2 (size: 5000, minVal: 0, maxVal: 1000)
+\[PASS] Test Test2 (size: 5000, minVal: 0, maxVal: 1000)
 --------------------------------
 Test Test3 (size: 100, minVal: 10'000'000, maxVal: 100'000'000)
 --------------------------------
 Duration: 10 microseconds
 Duration: 2 microseconds
-[PASS] Test Test3 (size: 100, minVal: 10'000'000, maxVal: 100'000'000)
+\[PASS] Test Test3 (size: 100, minVal: 10'000'000, maxVal: 100'000'000)
 Results: 3 passed, 0 failed
 ```
 
@@ -83,11 +83,11 @@ Results: 3 passed, 0 failed
 
 ### 2-6. Что изменил
 
-- добавил тест TestSmallSizes: вектор из 0, 1 и 2 элементов для всех алгоритмов;
-- после сортировок проверка std::is_sorted, при ошибке тест возвращает не 0;
-- оба алгоритма сортируют копии одного вектора (CompareSorts);
-- добавил тесты для double и std::string;
-- CTimer теперь принимает метку и использует steady_clock.
+* добавил тест TestSmallSizes: вектор из 0, 1 и 2 элементов для всех алгоритмов;
+* после сортировок проверка std::is\_sorted, при ошибке тест возвращает не 0;
+* оба алгоритма сортируют копии одного вектора (CompareSorts);
+* добавил тесты для double и std::string;
+* CTimer теперь принимает метку и использует steady\_clock.
 
 ```cpp
 #include "Timer.h"
@@ -98,25 +98,25 @@ namespace NBenchmark
 {
 
 // старт замера
-CTimer::CTimer(const std::string& label) : m_label(label)
+CTimer::CTimer(const std::string\& label) : m\_label(label)
 {
-    m_startTime = std::chrono::steady_clock::now();
+    m\_startTime = std::chrono::steady\_clock::now();
 }
 
 // вызывается сам, когда таймер выходит из блока { }
-CTimer::~CTimer()
+CTimer::\~CTimer()
 {
-    auto endTime = std::chrono::steady_clock::now();
-    auto duration = std::chrono::duration_cast<std::chrono::microseconds>(endTime - m_startTime).count();
-    std::cout << m_label << ": " << duration << " microseconds" << std::endl;
+    auto endTime = std::chrono::steady\_clock::now();
+    auto duration = std::chrono::duration\_cast<std::chrono::microseconds>(endTime - m\_startTime).count();
+    std::cout << m\_label << ": " << duration << " microseconds" << std::endl;
 }
 
 } // namespace NBenchmark
 ```
 
-### 7. Возврат кода и CTest
+### 7\. Возврат кода и CTest
 
-main раннера возвращает 1 если есть упавшие тесты. В CMakeLists.txt добавил `add_test(NAME BenchmarkUTRunner COMMAND BenchmarkUTRunner)`.
+main раннера возвращает 1 если есть упавшие тесты. В CMakeLists.txt добавил `add\_test(NAME BenchmarkUTRunner COMMAND BenchmarkUTRunner)`.
 
 ```
 Test project C:/Users/1/aip/Benchmark/build
@@ -128,7 +128,7 @@ Test project C:/Users/1/aip/Benchmark/build
 Total Test time (real) =   3.48 sec
 ```
 
-### 8. Коммит
+### 8\. Коммит
 
 Изменения закоммичены и отправлены в репозиторий.
 
@@ -156,7 +156,7 @@ struct SCounter
 
 // сравнение a > b с подсчетом
 template<typename T>
-bool Greater(const T& a, const T& b, SCounter* c)
+bool Greater(const T\& a, const T\& b, SCounter\* c)
 {
     if (c)
         c->comparisons++;
@@ -165,21 +165,21 @@ bool Greater(const T& a, const T& b, SCounter* c)
 
 // обычный пузырек: всегда делает все проходы, O(n^2)
 template<typename T>
-void BubbleSortClassic(std::vector<T>& arr, SCounter* c = nullptr)
+void BubbleSortClassic(std::vector<T>\& arr, SCounter\* c = nullptr)
 {
-    const size_t n = arr.size();
+    const size\_t n = arr.size();
     if (n < 2)
     {
-        return; // у пустого вектора n - 1 переполнит size_t
+        return; // у пустого вектора n - 1 переполнит size\_t
     }
 
-    for (size_t i = 0; i < n - 1; ++i)
+    for (size\_t i = 0; i < n - 1; ++i)
     {
-        for (size_t j = 0; j < n - 1; ++j)
+        for (size\_t j = 0; j < n - 1; ++j)
         {
-            if (Greater(arr[j], arr[j + 1], c))
+            if (Greater(arr\[j], arr\[j + 1], c))
             {
-                std::swap(arr[j], arr[j + 1]);
+                std::swap(arr\[j], arr\[j + 1]);
                 if (c)
                     c->swaps++;
             }
@@ -189,23 +189,23 @@ void BubbleSortClassic(std::vector<T>& arr, SCounter* c = nullptr)
 
 // улучшенный пузырек
 template<typename T>
-void BubbleSortOptimized(std::vector<T>& arr, SCounter* c = nullptr)
+void BubbleSortOptimized(std::vector<T>\& arr, SCounter\* c = nullptr)
 {
-    const size_t n = arr.size();
+    const size\_t n = arr.size();
     if (n < 2)
     {
         return;
     }
 
-    for (size_t i = 0; i < n - 1; ++i)
+    for (size\_t i = 0; i < n - 1; ++i)
     {
         bool swapped = false;
         // конец вектора уже отсортирован, поэтому - i
-        for (size_t j = 0; j < n - 1 - i; ++j)
+        for (size\_t j = 0; j < n - 1 - i; ++j)
         {
-            if (Greater(arr[j], arr[j + 1], c))
+            if (Greater(arr\[j], arr\[j + 1], c))
             {
-                std::swap(arr[j], arr[j + 1]);
+                std::swap(arr\[j], arr\[j + 1]);
                 swapped = true;
                 if (c)
                     c->swaps++;
@@ -220,38 +220,38 @@ void BubbleSortOptimized(std::vector<T>& arr, SCounter* c = nullptr)
 // вставками: берем элемент и двигаем большие вправо, пока не найдем ему место
 // тут в swaps считаются сдвиги элементов
 template<typename T>
-void InsertionSort(std::vector<T>& arr, SCounter* c = nullptr)
+void InsertionSort(std::vector<T>\& arr, SCounter\* c = nullptr)
 {
-    for (size_t i = 1; i < arr.size(); ++i)
+    for (size\_t i = 1; i < arr.size(); ++i)
     {
-        T key = std::move(arr[i]);
-        size_t j = i;
-        while (j > 0 && Greater(arr[j - 1], key, c))
+        T key = std::move(arr\[i]);
+        size\_t j = i;
+        while (j > 0 \&\& Greater(arr\[j - 1], key, c))
         {
-            arr[j] = std::move(arr[j - 1]);
+            arr\[j] = std::move(arr\[j - 1]);
             --j;
             if (c)
                 c->swaps++;
         }
-        arr[j] = std::move(key);
+        arr\[j] = std::move(key);
     }
 }
 
 // выбором: ищем минимум в оставшейся части и ставим на место i
 template<typename T>
-void SelectionSort(std::vector<T>& arr, SCounter* c = nullptr)
+void SelectionSort(std::vector<T>\& arr, SCounter\* c = nullptr)
 {
-    for (size_t i = 0; i + 1 < arr.size(); ++i)
+    for (size\_t i = 0; i + 1 < arr.size(); ++i)
     {
-        size_t minIndex = i;
-        for (size_t j = i + 1; j < arr.size(); ++j)
+        size\_t minIndex = i;
+        for (size\_t j = i + 1; j < arr.size(); ++j)
         {
-            if (Greater(arr[minIndex], arr[j], c))
+            if (Greater(arr\[minIndex], arr\[j], c))
                 minIndex = j;
         }
         if (minIndex != i)
         {
-            std::swap(arr[i], arr[minIndex]);
+            std::swap(arr\[i], arr\[minIndex]);
             if (c)
                 c->swaps++;
         }
@@ -260,10 +260,10 @@ void SelectionSort(std::vector<T>& arr, SCounter* c = nullptr)
 
 // стандартная сортировка, O(n log n). обмены внутри нее посчитать нельзя
 template<typename T>
-void StdSort(std::vector<T>& arr, SCounter* c = nullptr)
+void StdSort(std::vector<T>\& arr, SCounter\* c = nullptr)
 {
     if (c)
-        std::sort(arr.begin(), arr.end(), [c](const T& a, const T& b) { c->comparisons++; return a < b; });
+        std::sort(arr.begin(), arr.end(), \[c](const T\& a, const T\& b) { c->comparisons++; return a < b; });
     else
         std::sort(arr.begin(), arr.end());
 }
@@ -275,7 +275,7 @@ void StdSort(std::vector<T>& arr, SCounter* c = nullptr)
 
 ```cpp
 // отсортированный вектор
-std::vector<int> GenerateSortedVector(size_t size)
+std::vector<int> GenerateSortedVector(size\_t size)
 {
     auto vec = GenerateIntVector(size, 0, 1000000);
     std::sort(vec.begin(), vec.end());
@@ -283,7 +283,7 @@ std::vector<int> GenerateSortedVector(size_t size)
 }
 
 // отсортированный наоборот
-std::vector<int> GenerateReversedVector(size_t size)
+std::vector<int> GenerateReversedVector(size\_t size)
 {
     auto vec = GenerateSortedVector(size);
     std::reverse(vec.begin(), vec.end());
@@ -291,17 +291,17 @@ std::vector<int> GenerateReversedVector(size_t size)
 }
 
 // почти отсортированный: меняем местами 1% случайных пар
-std::vector<int> GenerateNearlySortedVector(size_t size)
+std::vector<int> GenerateNearlySortedVector(size\_t size)
 {
     auto vec = GenerateSortedVector(size);
     if (size < 2)
         return vec;
 
-    std::mt19937 gen(std::random_device{}());
-    std::uniform_int_distribution<size_t> dist(0, size - 1);
-    for (size_t i = 0; i < size / 100; ++i)
+    std::mt19937 gen(std::random\_device{}());
+    std::uniform\_int\_distribution<size\_t> dist(0, size - 1);
+    for (size\_t i = 0; i < size / 100; ++i)
     {
-        std::swap(vec[dist(gen)], vec[dist(gen)]);
+        std::swap(vec\[dist(gen)], vec\[dist(gen)]);
     }
     return vec;
 }
@@ -311,7 +311,7 @@ std::vector<int> GenerateNearlySortedVector(size_t size)
 
 ```cpp
 using TVector = std::vector<int>;
-using TSort = void (*)(TVector&, NBenchmark::SCounter*);
+using TSort = void (\*)(TVector\&, NBenchmark::SCounter\*);
 
 // все сравниваемые алгоритмы
 const std::vector<std::pair<std::string, TSort>> ALGORITHMS = {
@@ -324,7 +324,7 @@ const std::vector<std::pair<std::string, TSort>> ALGORITHMS = {
 
 // пузырек и std::sort сортируют КОПИИ одного и того же вектора
 template<typename T>
-int CompareSorts(const std::vector<T>& source)
+int CompareSorts(const std::vector<T>\& source)
 {
     auto first = source;
     {
@@ -339,14 +339,14 @@ int CompareSorts(const std::vector<T>& source)
     }
 
     // проверяем, что действительно отсортировано
-    if (!std::is_sorted(first.begin(), first.end()))
+    if (!std::is\_sorted(first.begin(), first.end()))
         return 1;
-    if (!std::is_sorted(second.begin(), second.end()))
+    if (!std::is\_sorted(second.begin(), second.end()))
         return 2;
     return 0;
 }
 
-int SortIntVector(size_t size, int minVal, int maxVal)
+int SortIntVector(size\_t size, int minVal, int maxVal)
 {
     return CompareSorts(GenerateIntVector(size, minVal, maxVal));
 }
@@ -380,20 +380,20 @@ int TestString()
 int TestSmallSizes()
 {
     const std::vector<TVector> inputs = {{}, {5}, {2, 1}};
-    for (const auto& input : inputs)
+    for (const auto\& input : inputs)
     {
-        for (const auto& [name, sort] : ALGORITHMS)
+        for (const auto\& \[name, sort] : ALGORITHMS)
         {
             auto vec = input;
             sort(vec, nullptr);
-            if (!std::is_sorted(vec.begin(), vec.end()) || vec.size() != input.size())
+            if (!std::is\_sorted(vec.begin(), vec.end()) || vec.size() != input.size())
                 return 1;
         }
     }
     return 0;
 }
 
-TVector MakeData(const std::string& kind, size_t size)
+TVector MakeData(const std::string\& kind, size\_t size)
 {
     if (kind == "random")
         return GenerateIntVector(size, 0, 1000000);
@@ -409,7 +409,7 @@ const std::vector<std::string> KINDS = {"random", "sorted", "reversed", "nearly"
 void PrintHeader()
 {
     std::cout << std::left << std::setw(10) << "data" << std::right << std::setw(6) << "size";
-    for (const auto& [name, sort] : ALGORITHMS)
+    for (const auto\& \[name, sort] : ALGORITHMS)
         std::cout << std::setw(12) << name;
     std::cout << std::endl;
 }
@@ -418,25 +418,25 @@ void PrintHeader()
 int TableTime()
 {
     PrintHeader();
-    for (const auto& kind : KINDS)
+    for (const auto\& kind : KINDS)
     {
-        for (size_t size : {1000, 2000, 4000, 8000})
+        for (size\_t size : {1000, 2000, 4000, 8000})
         {
             const auto source = MakeData(kind, size);
             std::cout << std::left << std::setw(10) << kind << std::right << std::setw(6) << size;
 
-            for (const auto& [name, sort] : ALGORITHMS)
+            for (const auto\& \[name, sort] : ALGORITHMS)
             {
                 long long best = -1;
                 for (int repeat = 0; repeat < 5; ++repeat)
                 {
                     auto vec = source; // копирование не входит в замер
-                    const auto start = std::chrono::steady_clock::now();
+                    const auto start = std::chrono::steady\_clock::now();
                     sort(vec, nullptr);
-                    const auto end = std::chrono::steady_clock::now();
-                    const long long time = std::chrono::duration_cast<std::chrono::microseconds>(end - start).count();
+                    const auto end = std::chrono::steady\_clock::now();
+                    const long long time = std::chrono::duration\_cast<std::chrono::microseconds>(end - start).count();
 
-                    if (!std::is_sorted(vec.begin(), vec.end()))
+                    if (!std::is\_sorted(vec.begin(), vec.end()))
                         return 1;
                     if (best < 0 || time < best)
                         best = time;
@@ -454,15 +454,15 @@ int TableCounters()
 {
     std::cout << std::left << std::setw(10) << "data" << std::setw(12) << "algorithm"
               << std::right << std::setw(14) << "comparisons" << std::setw(12) << "swaps" << std::endl;
-    for (const auto& kind : KINDS)
+    for (const auto\& kind : KINDS)
     {
         const auto source = MakeData(kind, 8000);
-        for (const auto& [name, sort] : ALGORITHMS)
+        for (const auto\& \[name, sort] : ALGORITHMS)
         {
             auto vec = source;
             NBenchmark::SCounter counter;
-            sort(vec, &counter);
-            if (!std::is_sorted(vec.begin(), vec.end()))
+            sort(vec, \&counter);
+            if (!std::is\_sorted(vec.begin(), vec.end()))
                 return 1;
 
             std::cout << std::left << std::setw(10) << kind << std::setw(12) << name
@@ -499,7 +499,7 @@ int main()
 ### Время (мкс, минимум из 5 повторов, Release)
 
 |data|size|Classic|Optimized|Insertion|Selection|std::sort|
-|:---|:---|:---|:---|:---|:---|:---|
+|-|-|-|-|-|-|-|
 |random|1000|583|471|121|764|11|
 |random|2000|2173|1800|517|3082|52|
 |random|4000|8740|6778|1896|12421|136|
@@ -522,7 +522,7 @@ int main()
 У InsertionSort в колонке swaps посчитаны сдвиги. Обмены внутри std::sort посчитать нельзя.
 
 |data|algorithm|comparisons|swaps|
-|:---|:---|:---|:---|
+|-|-|-|-|
 |random|Classic|63984001|16041608|
 |random|Optimized|31975497|16041608|
 |random|Insertion|16049600|16041608|
@@ -546,35 +546,35 @@ int main()
 
 ## Скриншоты вывода
 
-![Тесты](./images/tests.png "Тесты")
+!\[Тесты](./images/tests.png "Тесты")
 
-![Таблицы](./images/tables.png "Таблицы времени и счетчиков")
+!\[Таблицы](./images/tables.png "Таблицы времени и счетчиков")
 
-![CTest](./images/ctest.png "ctest")
+!\[CTest](./images/ctest.png "ctest")
 
 ## Выводы
 
-- На случайных данных у квадратичных сортировок при увеличении размера в 2 раза время растет примерно в 4 раза (Classic: 8740 -> 34816), это O(n²). У std::sort растет чуть больше чем в 2 раза, это O(n log n).
-- Нули в таблице значат что сортировка заняла меньше 1 мкс.
-- **Почему InsertionSort и BubbleSortOptimized быстрые на почти отсортированных.** InsertionSort делает работу только там, где элемент стоит не на месте: сдвигов столько же, сколько неправильных пар (инверсий). На почти отсортированных их мало, поэтому сравнений в десятки раз меньше чем на случайных. На полностью отсортированных обе делают всего 7999 сравнений, то есть O(n).
-- BubbleSortOptimized на почти отсортированных выигрывает заметно меньше InsertionSort: если хоть один маленький элемент стоит далеко в конце, он за проход сдвигается только на одну позицию, поэтому досрочный выход случается поздно. Сравнений у него почти столько же, сколько на случайных, а быстрее он из-за меньшего числа обменов.
-- **Почему SelectionSort не ускоряется.** Он всегда ищет минимум во всей оставшейся части, поэтому сравнений всегда 31996000 при любых данных. Зато обменов у него мало (не больше n).
-- Classic всегда делает 63984001 сравнение (7999 * 7999), разница во времени только из-за обменов.
-- std::sort намного быстрее всех на случайных данных. На отсортированных InsertionSort и BubbleSortOptimized обгоняют его.
+* На случайных данных у квадратичных сортировок при увеличении размера в 2 раза время растет примерно в 4 раза (Classic: 8740 -> 34816), это O(n²). У std::sort растет чуть больше чем в 2 раза, это O(n log n).
+* Нули в таблице значат что сортировка заняла меньше 1 мкс.
+* **Почему InsertionSort и BubbleSortOptimized быстрые на почти отсортированных.** InsertionSort делает работу только там, где элемент стоит не на месте: сдвигов столько же, сколько неправильных пар (инверсий). На почти отсортированных их мало, поэтому сравнений в десятки раз меньше чем на случайных. На полностью отсортированных обе делают всего 7999 сравнений, то есть O(n).
+* BubbleSortOptimized на почти отсортированных выигрывает заметно меньше InsertionSort: если хоть один маленький элемент стоит далеко в конце, он за проход сдвигается только на одну позицию, поэтому досрочный выход случается поздно. Сравнений у него почти столько же, сколько на случайных, а быстрее он из-за меньшего числа обменов.
+* **Почему SelectionSort не ускоряется.** Он всегда ищет минимум во всей оставшейся части, поэтому сравнений всегда 31996000 при любых данных. Зато обменов у него мало (не больше n).
+* Classic всегда делает 63984001 сравнение (7999 \* 7999), разница во времени только из-за обменов.
+* std::sort намного быстрее всех на случайных данных. На отсортированных InsertionSort и BubbleSortOptimized обгоняют его.
 
 ## Контрольные вопросы
 
 **1. Почему замеры в Release?** В Debug выключены оптимизации и добавлены проверки, поэтому время в разы больше и растет непропорционально. В Release есть оптимизация /O2, встраивание функций, нет отладочных проверок.
 
-**2. Как работает CTimer, что такое RAII?** В конструкторе запоминается время, в деструкторе считается разница и печатается. RAII - ресурс получают в конструкторе и освобождают в деструкторе. Примеры: std::vector, std::unique_ptr, std::lock_guard, std::ifstream.
+**2. Как работает CTimer, что такое RAII?** В конструкторе запоминается время, в деструкторе считается разница и печатается. RAII - ресурс получают в конструкторе и освобождают в деструкторе. Примеры: std::vector, std::unique\_ptr, std::lock\_guard, std::ifstream.
 
 **3. Почему мало одного замера?** Мешают другие программы, кэш, частота процессора. Берут минимум или медиану, потому что случайные задержки только увеличивают время и портят среднее.
 
-**4. steady_clock, system_clock, high_resolution_clock?** steady_clock всегда идет только вперед. system_clock - системное время, его можно перевести. high_resolution_clock - самые точные часы, обычно это псевдоним одних из первых двух.
+**4. steady\_clock, system\_clock, high\_resolution\_clock?** steady\_clock всегда идет только вперед. system\_clock - системное время, его можно перевести. high\_resolution\_clock - самые точные часы, обычно это псевдоним одних из первых двух.
 
 **5. Как отличить O(n), O(n log n), O(n²)?** При удвоении n время растет: примерно в 2 раза, чуть больше 2, примерно в 4 раза.
 
-**6. Зачем проверка n < 2?** n имеет тип size_t без знака. Для пустого вектора n - 1 станет огромным числом и будет выход за границы массива.
+**6. Зачем проверка n < 2?** n имеет тип size\_t без знака. Для пустого вектора n - 1 станет огромным числом и будет выход за границы массива.
 
 **7. Почему функции в .h?** Это шаблоны, компилятору нужен весь код в том месте, где шаблон используется с конкретным типом.
 
